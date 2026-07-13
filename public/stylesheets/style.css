@@ -1,0 +1,39 @@
+body {
+  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  background: #f6f7f9;
+}
+
+a {
+  color: #00B7FF;
+}
+
+.item-card {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.item-image {
+  height: 190px;
+  object-fit: cover;
+  background: #e9ecef;
+}
+
+.item-image-placeholder {
+  color: #6c757d;
+}
+
+.rating-stars {
+  display: inline-flex;
+  gap: 0.15rem;
+  vertical-align: middle;
+}
+
+.rating-star {
+  font-size: 1rem;
+  line-height: 1;
+  color: #c9ced6;
+}
+
+.rating-star.is-filled {
+  color: #f5b301;
+}
