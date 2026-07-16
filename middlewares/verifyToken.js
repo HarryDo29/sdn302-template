@@ -20,7 +20,7 @@ const verifyToken = async (req, res, next) => {
                     status: 401
                 });
             }
-            req.memberId = decoded.memberId;
+            req.id = decoded.id;
             next();
         })
     } catch (error) {

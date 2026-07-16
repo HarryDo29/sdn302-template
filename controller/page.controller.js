@@ -1,10 +1,5 @@
 // const db = require("../models");
 
-// // build payload from request body
-// const buildItemPayload = (body) => ({
-//   // change
-// });
-
 // const validateItemPayload = async (payload, currentId = null) => {
 //   // validate required fields
 
@@ -23,8 +18,8 @@
 
 // const renderItemsPage = async (req, res, options = {}) => {
 //   // get items and details from database
-//   // const items;
-//   // const categories;
+//   const items = await db.Food.find().populate("nation").lean();
+//   const categories = await db.Nation.find().lean();
 
 //   res.render("page/items", {
 //     title: "Items",

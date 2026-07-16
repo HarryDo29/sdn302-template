@@ -12,7 +12,7 @@ const authMiddleware = (req, res, next) => {
             if (err) {
                 return res.redirect("/auth/login");
             }
-            req.userId = decoded.userId;
+            req.id = decoded.id;
             next();
         })
 

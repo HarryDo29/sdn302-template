@@ -5,8 +5,8 @@ const db = require("../models");
 module.exports = {
   // Render login page
   showLogin: (req, res) => {
-    res.render("auth/login", {
-      title: "Login",
+    res.render("auth/authentication", {
+      title: "Authentication",
       error: null,
       success: null,
     });
@@ -19,25 +19,25 @@ module.exports = {
 
       const user = await db.User.findOne({ name });
       if (!user) {
-        return res.render("auth/login", {
-          title: "Login",
+        return res.render("auth/authentication", {
+          title: "Authentication",
           error: "User not found",
           success: null,
         });
       }
 
-      const isPasswordValid = await bcryptjs.compare(password, user.key);
+      const isValid = await bcryptjs.compare(password, user.key);
 
-      if (!isPasswordValid) {
-        return res.render("auth/login", {
-          title: "Login",
+      if (!isValid) {
+        return res.render("auth/authentication", {
+          title: "Authentication",
           error: "Invalid password",
           success: null,
         });
       }
 
       const token = jwt.sign(
-        { userId: user._id, role: user.role },
+        { id: user._id },
         process.env.JWT_SECRET,
         {
           expiresIn: "1h",
@@ -50,8 +50,8 @@ module.exports = {
       // Redirect to foods page after successful login
       res.redirect('/page/foods');
     } catch (error) {
-      res.render("auth/login", {
-        title: "Login",
+      res.render("auth/authentication", {
+        title: "Authentication",
         error: error.message,
         success: null,
       });
@@ -72,9 +72,9 @@ module.exports = {
         });
       }
 
-      const isPasswordValid = await bcryptjs.compare(key, user.key);
+      const isValid = await bcryptjs.compare(key, user.key);
 
-      if (!isPasswordValid) {
+      if (!isValid) {
         return res.status(401).json({
           message: "Invalid password",
           success: false
@@ -82,7 +82,7 @@ module.exports = {
       }
 
       const token = jwt.sign(
-        { userId: user._id },
+        { id: user._id },
         process.env.JWT_SECRET,
         {
           expiresIn: "1h",
@@ -90,7 +90,7 @@ module.exports = {
       );
 
       res.status(200).json({
-        message: "Login successful",
+        message: "Authentication successful",
         token: token,
       });
     } catch (error) {
