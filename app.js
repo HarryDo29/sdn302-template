@@ -26,6 +26,7 @@ app.set('view engine', 'ejs');
 app.use(expressLayouts);
 app.set("layout", "layouts/layout");
 
+// apply cors
 app.use(cors());
 
 app.use(logger('dev'));
@@ -34,6 +35,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// apply router
 app.use('/', indexRouter);
 app.use('/auth', authRouter);
 // app.use('/api/v1/nations', nationRouter);
