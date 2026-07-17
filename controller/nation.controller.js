@@ -1,6 +1,6 @@
-const bcryptjs = require("bcryptjs");
-const jwt = require("jsonwebtoken");
-const db = require("../models");
+// const bcryptjs = require("bcryptjs");
+// const jwt = require("jsonwebtoken");
+// const db = require("../models");
 
 // module.exports = {
 //   getAllNations: async (req, res) => {

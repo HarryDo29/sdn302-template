@@ -5,7 +5,7 @@ const db = require("../models");
 module.exports = {
   // Render login page
   showLogin: (req, res) => {
-    res.render("auth/authentication", {
+    res.render("auth/authenticate", {
       title: "Authentication",
       error: null,
       success: null,
@@ -19,7 +19,7 @@ module.exports = {
 
       const user = await db.User.findOne({ name });
       if (!user) {
-        return res.render("auth/authentication", {
+        return res.render("auth/authenticate", {
           title: "Authentication",
           error: "Authentication failed.",
           success: null,
@@ -29,7 +29,7 @@ module.exports = {
       const isValid = await bcryptjs.compare(password, user.key);
 
       if (!isValid) {
-        return res.render("auth/authentication", {
+        return res.render("auth/authenticate", {
           title: "Authentication",
           error: "Authentication failed.",
           success: null,
@@ -49,7 +49,7 @@ module.exports = {
       // Redirect to items page after successful login
       res.redirect('/');
     } catch (error) {
-      res.render("auth/authentication", {
+      res.render("auth/authenticate", {
         title: "Authentication",
         error: error.message,
         success: null,
