@@ -13,11 +13,11 @@ const authRouter = require('./routes/auth.route');
 // const nationRouter = require('./routes/nation.route');
 // const pageRouter = require('./routes/page.route');
 
-
 const connectDB = require('./config/db');
 
 var app = express();
 
+// connect to database
 connectDB()
 
 // view engine setup

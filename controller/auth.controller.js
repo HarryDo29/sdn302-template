@@ -21,7 +21,7 @@ module.exports = {
       if (!user) {
         return res.render("auth/authentication", {
           title: "Authentication",
-          error: "User not found",
+          error: "Authentication failed.",
           success: null,
         });
       }
@@ -31,7 +31,7 @@ module.exports = {
       if (!isValid) {
         return res.render("auth/authentication", {
           title: "Authentication",
-          error: "Invalid password",
+          error: "Authentication failed.",
           success: null,
         });
       }
@@ -46,9 +46,8 @@ module.exports = {
 
       // Set token in cookie
       res.cookie("token", token, { httpOnly: true, maxAge: 3600000 }); // 1 hour
-      
-      // Redirect to foods page after successful login
-      res.redirect('/page/foods');
+      // Redirect to items page after successful login
+      res.redirect('/');
     } catch (error) {
       res.render("auth/authentication", {
         title: "Authentication",
@@ -67,8 +66,8 @@ module.exports = {
       const user = await db.User.findOne({ name });
       if (!user) {
         return res.status(404).json({
-          message: "User not found",
-          success: false
+          message: "Authentication failed.",
+          token: null,
         });
       }
 
@@ -76,8 +75,8 @@ module.exports = {
 
       if (!isValid) {
         return res.status(401).json({
-          message: "Invalid password",
-          success: false
+          message: "Authentication failed.",
+          token: null,
         });
       }
 
@@ -96,7 +95,7 @@ module.exports = {
     } catch (error) {
       res.status(500).json({
         message: error.message,
-        success: false
+        token: null
       });
     }
   },
